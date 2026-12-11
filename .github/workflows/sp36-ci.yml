@@ -1,0 +1,22 @@
+name: sp36-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  sp36:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sp36-dao-governance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npx hardhat compile
+      - run: npx hardhat test
+      - name: Check config against frozen schema
+        run: node scripts/validate-config.js config/governance.default.json
