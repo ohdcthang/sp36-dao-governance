@@ -2,7 +2,47 @@ npm warn Unknown user config "npm". This will stop working in the next major ver
 npm warn Unknown user config "set". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 npm notice run sp36-dao-governance@0.1.0 npx
 npm notice run 'hardhat' test
-Error HH801: Plugin @nomicfoundation/hardhat-toolbox requires the following dependencies to be installed: @nomicfoundation/hardhat-chai-matchers, @nomicfoundation/hardhat-ethers, @nomicfoundation/hardhat-ignition-ethers, @nomicfoundation/hardhat-network-helpers, @nomicfoundation/hardhat-verify, @typechain/ethers-v6, @typechain/hardhat, @types/chai, @types/mocha, @types/node, chai, ethers, hardhat-gas-reporter, solidity-coverage, ts-node, typechain, typescript.
-Please run: npm install --save-dev "@nomicfoundation/hardhat-chai-matchers@^2.0.0" "@nomicfoundation/hardhat-ethers@^3.0.0" "@nomicfoundation/hardhat-ignition-ethers@^0.15.0" "@nomicfoundation/hardhat-network-helpers@^1.0.0" "@nomicfoundation/hardhat-verify@^2.0.0" "@typechain/ethers-v6@^0.5.0" "@typechain/hardhat@^9.0.0" "@types/chai@^4.2.0" "@types/mocha@>=9.1.0" "@types/node@>=18.0.0" "chai@^4.2.0" "ethers@^6.4.0" "hardhat-gas-reporter@^1.0.8" "solidity-coverage@^0.8.1" "ts-node@>=8.0.0" "typechain@^8.3.0" "typescript@>=4.5.0"
+Downloading compiler 0.8.24
+Compiled 9 Solidity files successfully (evm target: paris).
 
-For more info go to https://v2.hardhat.org/HH801 or run Hardhat with --show-stack-traces
+
+  BreakerBoard (W1 skeleton)
+    ✔ loads the four rules (818ms)
+    ✔ nothing is paused after deploy
+    ✔ refuses a 1-of-N rule for Pause
+    ✔ refuses a 1-of-N rule for Unpause
+    ✔ refuses a 1-of-N rule for Override
+    ✔ refuses a 1-of-N rule for RotateKey
+    ✔ refuses signers from a single organisation
+
+  Governance (W1 skeleton)
+    deployment
+      ✔ stores the three tiers from config
+      ✔ rejects a threshold of 50% or less
+      ✔ rejects a T3 that skips owner consent
+      ✔ rejects a T3 with a shorter timelock than T2
+    propose
+      ✔ only committee members can propose
+      ✔ emits ProposalCreated and moves Pending -> Active
+      ✔ snapshots committee size at propose time
+      ✔ T3 fails when the target has no owner organisation
+      ✔ T3 records the owner organisation of the target
+      ✔ unknown proposal ids revert
+
+  PolicyParams + Governable
+    ✔ only governance can change a policy value
+    ✔ agent actions are capped by the current value
+    ✔ points at the right governance and breaker
+
+  Frozen schemas
+    ✔ default config matches tier-policy schema
+    ✔ schema rejects a 1-of-N breaker rule
+    ✔ schema rejects T3 without owner consent
+    ✔ IGovernance events == governance-events schema enum
+    ✔ IBreaker events == breaker-events schema enum
+    ✔ a sample ProposalCreated record validates
+    ✔ a sample BreakerTripped record validates
+
+
+  27 passing (918ms)
+
