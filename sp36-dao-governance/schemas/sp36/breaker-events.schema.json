@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sp36/breaker-events.schema.json",
+  "title": "SP36 breaker event (decoded)",
+  "description": "Shape of a decoded IBreaker event. Agents and the response sub-projects watch BreakerTripped to know when to stop. Frozen at M1, version 0.1.0.",
+  "type": "object",
+  "required": ["schemaVersion", "event", "blockNumber", "txHash"],
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "event": { "enum": ["BreakerRequested", "BreakerSigned", "BreakerTripped", "KeyRotated"] },
+    "blockNumber": { "type": "integer", "minimum": 0 },
+    "txHash": { "$ref": "#/$defs/bytes32" },
+    "requestId": { "type": "string", "pattern": "^[0-9]+$" },
+    "action": { "enum": ["Pause", "Unpause", "Override", "RotateKey"] },
+    "scope": {
+      "$ref": "#/$defs/bytes32",
+      "description": "0x00..00 = GLOBAL, otherwise keccak256 of the agent id or contract address"
+    },
+    "payload": { "type": "string", "pattern": "^0x([0-9a-fA-F]{2})*$" },
+    "requester": { "$ref": "#/$defs/address" },
+    "signer": { "$ref": "#/$defs/address" },
+    "signatures": { "type": "integer", "minimum": 1 },
+    "oldKey": { "$ref": "#/$defs/address" },
+    "newKey": { "$ref": "#/$defs/address" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "event": { "const": "BreakerRequested" } } },
+      "then": { "required": ["requestId", "action", "scope", "payload", "requester"] }
+    },
+    {
+      "if": { "properties": { "event": { "const": "BreakerSigned" } } },
+      "then": { "required": ["requestId", "signer", "signatures"] }
+    },
+    {
+      "if": { "properties": { "event": { "const": "BreakerTripped" } } },
+      "then": { "required": ["requestId", "action", "scope"] }
+    },
+    {
+      "if": { "properties": { "event": { "const": "KeyRotated" } } },
+      "then": { "required": ["oldKey", "newKey"] }
+    }
+  ],
+  "$defs": {
+    "address": { "type": "string", "pattern": "^0x[0-9a-fA-F]{40}$" },
+    "bytes32": { "type": "string", "pattern": "^0x[0-9a-fA-F]{64}$" }
+  }
+}

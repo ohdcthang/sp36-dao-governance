@@ -1,0 +1,42 @@
+{
+  "subProject": "SP36",
+  "name": "DAO governance",
+  "workPackage": "WP8",
+  "spine": "MAIN",
+  "interfaceVersion": "0.1.0",
+  "status": "frozen",
+  "frozenAt": "M1",
+  "exposes": {
+    "solidity": [
+      "contracts/interfaces/IGovernance.sol",
+      "contracts/interfaces/IBreaker.sol",
+      "contracts/interfaces/IGovernable.sol",
+      "contracts/Governable.sol"
+    ],
+    "events": [
+      "schemas/sp36/governance-events.schema.json",
+      "schemas/sp36/breaker-events.schema.json"
+    ],
+    "config": ["schemas/sp36/tier-policy.schema.json"]
+  },
+  "consumes": [
+    {
+      "what": "identity / permission registry",
+      "interface": "contracts/interfaces/IMemberRegistry.sol",
+      "provider": "TBD - identity sub-project (confirm with SP40)",
+      "fallback": "contracts/mocks/MockMemberRegistry.sol, tests only"
+    },
+    {
+      "what": "governed policy contracts",
+      "interface": "contracts/interfaces/IGovernable.sol",
+      "provider": "WP8 policy sub-projects; first target: AlertConsensus threshold (labs/week06)",
+      "fallback": "contracts/examples/PolicyParams.sol"
+    },
+    {
+      "what": "shared QBFT testbed",
+      "provider": "SP37",
+      "needed": "W3"
+    }
+  ],
+  "changePolicy": "Any change after M1 goes through a change request in the weekly report and a bump of interfaceVersion."
+}

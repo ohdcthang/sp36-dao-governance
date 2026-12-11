@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sp36/tier-policy.schema.json",
+  "title": "SP36 deployment config: tiers and breaker rules",
+  "description": "Config file read by the deploy script. Changing these values after deployment is a T3 proposal. Frozen at M1, version 0.1.0.",
+  "type": "object",
+  "required": ["schemaVersion", "committee", "signerCommittee", "tiers", "breakers"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "0.1.0" },
+    "committee": { "type": "string", "minLength": 1 },
+    "signerCommittee": { "type": "string", "minLength": 1 },
+    "tiers": {
+      "type": "object",
+      "required": ["T1", "T2", "T3"],
+      "additionalProperties": false,
+      "properties": {
+        "T1": { "$ref": "#/$defs/tier" },
+        "T2": { "$ref": "#/$defs/tier" },
+        "T3": {
+          "allOf": [
+            { "$ref": "#/$defs/tier" },
+            { "properties": { "needsOwnerConsent": { "const": true } } }
+          ]
+        }
+      }
+    },
+    "breakers": {
+      "type": "object",
+      "required": ["Pause", "Unpause", "Override", "RotateKey"],
+      "additionalProperties": false,
+      "properties": {
+        "Pause": { "$ref": "#/$defs/rule" },
+        "Unpause": { "$ref": "#/$defs/rule" },
+        "Override": { "$ref": "#/$defs/rule" },
+        "RotateKey": { "$ref": "#/$defs/rule" }
+      }
+    }
+  },
+  "$defs": {
+    "tier": {
+      "type": "object",
+      "required": ["quorumBps", "thresholdBps", "votingDelay", "votingPeriod", "timelockDelay", "gracePeriod", "needsOwnerConsent"],
+      "additionalProperties": false,
+      "properties": {
+        "quorumBps": { "type": "integer", "minimum": 1, "maximum": 10000 },
+        "thresholdBps": { "type": "integer", "minimum": 5001, "maximum": 10000 },
+        "votingDelay": { "type": "integer", "minimum": 0 },
+        "votingPeriod": { "type": "integer", "minimum": 1 },
+        "timelockDelay": { "type": "integer", "minimum": 0 },
+        "gracePeriod": { "type": "integer", "minimum": 1 },
+        "needsOwnerConsent": { "type": "boolean" }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "required": ["threshold", "minOrgs", "ttl"],
+      "additionalProperties": false,
+      "properties": {
+        "threshold": { "type": "integer", "minimum": 2, "maximum": 255 },
+        "minOrgs": { "type": "integer", "minimum": 2, "maximum": 255 },
+        "ttl": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

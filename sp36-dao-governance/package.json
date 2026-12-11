@@ -1,0 +1,20 @@
+{
+  "name": "sp36-dao-governance",
+  "version": "0.1.0",
+  "description": "SP36 DAO governance: proposals, voting, timelock and multi-party breakers",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "test:offline": "LOCAL_SOLC=1 hardhat test",
+    "validate-config": "node scripts/validate-config.js config/governance.default.json"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "ajv": "^8.20.0",
+    "hardhat": "^2.30.0",
+    "solc": "0.8.24"
+  },
+  "private": true
+}

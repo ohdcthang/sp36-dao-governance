@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sp36/governance-events.schema.json",
+  "title": "SP36 governance event (decoded)",
+  "description": "Shape of a decoded IGovernance event as SP36 publishes it to other sub-projects and to logs. Frozen at M1, version 0.1.0.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "event",
+    "proposalId",
+    "blockNumber",
+    "txHash"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "0.1.0"
+    },
+    "event": {
+      "enum": [
+        "ProposalCreated",
+        "VoteCast",
+        "DelegateChanged",
+        "OwnerConsentGiven",
+        "ProposalQueued",
+        "ProposalExecuted",
+        "ProposalCancelled"
+      ]
+    },
+    "proposalId": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "blockNumber": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "txHash": {
+      "$ref": "#/$defs/bytes32"
+    },
+    "proposer": {
+      "$ref": "#/$defs/address"
+    },
+    "tier": {
+      "enum": [
+        "T1",
+        "T2",
+        "T3"
+      ]
+    },
+    "target": {
+      "$ref": "#/$defs/address"
+    },
+    "callData": {
+      "type": "string",
+      "pattern": "^0x([0-9a-fA-F]{2})*$"
+    },
+    "ownerOrg": {
+      "$ref": "#/$defs/bytes32"
+    },
+    "voteStart": {
+      "type": "integer"
+    },
+    "voteEnd": {
+      "type": "integer"
+    },
+    "description": {
+      "type": "string"
+    },
+    "voter": {
+      "$ref": "#/$defs/address"
+    },
+    "support": {
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "description": "0 against, 1 for, 2 abstain"
+    },
+    "reason": {
+      "type": "string"
+    },
+    "org": {
+      "$ref": "#/$defs/bytes32"
+    },
+    "signer": {
+      "$ref": "#/$defs/address"
+    },
+    "eta": {
+      "type": "integer"
+    },
+    "returnData": {
+      "type": "string",
+      "pattern": "^0x([0-9a-fA-F]{2})*$"
+    },
+    "by": {
+      "$ref": "#/$defs/address"
+    },
+    "weight": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "delegator": {
+      "$ref": "#/$defs/address"
+    },
+    "fromDelegate": {
+      "$ref": "#/$defs/address"
+    },
+    "toDelegate": {
+      "$ref": "#/$defs/address"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "ProposalCreated"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "proposer",
+          "tier",
+          "target",
+          "callData",
+          "voteStart",
+          "voteEnd",
+          "description"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "VoteCast"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "voter",
+          "support",
+          "weight"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "DelegateChanged"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "delegator",
+          "fromDelegate",
+          "toDelegate"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "OwnerConsentGiven"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "org",
+          "signer"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "ProposalQueued"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "eta"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event": {
+            "const": "ProposalCancelled"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "by"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{40}$"
+    },
+    "bytes32": {
+      "type": "string",
+      "pattern": "^0x[0-9a-fA-F]{64}$"
+    }
+  }
+}

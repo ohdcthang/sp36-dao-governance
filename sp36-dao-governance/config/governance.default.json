@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "0.1.0",
+  "committee": "POLICY_COMMITTEE",
+  "signerCommittee": "SECURITY_COUNCIL",
+  "tiers": {
+    "T1": { "quorumBps": 3000, "thresholdBps": 5001, "votingDelay": 0,  "votingPeriod": 600,  "timelockDelay": 120,  "gracePeriod": 86400, "needsOwnerConsent": false },
+    "T2": { "quorumBps": 5000, "thresholdBps": 6000, "votingDelay": 60, "votingPeriod": 1800, "timelockDelay": 600,  "gracePeriod": 86400, "needsOwnerConsent": false },
+    "T3": { "quorumBps": 6667, "thresholdBps": 6667, "votingDelay": 60, "votingPeriod": 3600, "timelockDelay": 1800, "gracePeriod": 86400, "needsOwnerConsent": true }
+  },
+  "breakers": {
+    "Pause":     { "threshold": 2, "minOrgs": 2, "ttl": 3600 },
+    "Unpause":   { "threshold": 3, "minOrgs": 2, "ttl": 3600 },
+    "Override":  { "threshold": 3, "minOrgs": 2, "ttl": 1800 },
+    "RotateKey": { "threshold": 3, "minOrgs": 3, "ttl": 86400 }
+  }
+}
